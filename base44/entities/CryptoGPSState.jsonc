@@ -1,0 +1,43 @@
+{
+  "name": "CryptoGPSState",
+  "type": "object",
+  "properties": {
+    "current_stage": {
+      "type": "string",
+      "enum": [
+        "infrastructure",
+        "deployment",
+        "liquidity"
+      ],
+      "description": "Current ecosystem stage"
+    },
+    "where_we_are": {
+      "type": "string",
+      "description": "Explanation of where we are"
+    },
+    "what_it_means": {
+      "type": "string",
+      "description": "What that means"
+    },
+    "what_matters_now": {
+      "type": "string",
+      "description": "What matters most right now"
+    },
+    "what_to_ignore": {
+      "type": "string",
+      "description": "What to ignore"
+    },
+    "why_it_matters": {
+      "type": "string",
+      "description": "Why this matters"
+    },
+    "updated_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update"
+    }
+  },
+  "required": [
+    "current_stage"
+  ]
+}

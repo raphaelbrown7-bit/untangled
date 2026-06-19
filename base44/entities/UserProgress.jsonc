@@ -1,0 +1,82 @@
+{
+  "name": "UserProgress",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user"
+    },
+    "pillar_1_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "pillar_2_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "pillar_3_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "pillar_4_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "pillar_5_completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "baseline_answers": {
+      "type": "object",
+      "description": "Stores all baseline answers from pillars"
+    },
+    "awareness_score": {
+      "type": "number",
+      "default": 0
+    },
+    "navigation_score": {
+      "type": "number",
+      "default": 0
+    },
+    "ownership_score": {
+      "type": "number",
+      "default": 0
+    },
+    "personalization_profile": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "default": "beginner"
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Main onboarding flow completed"
+    },
+    "learnhub_onboarding_seen": {
+      "type": "boolean",
+      "default": false,
+      "description": "LearnHub 3-step onboarding modal seen"
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}

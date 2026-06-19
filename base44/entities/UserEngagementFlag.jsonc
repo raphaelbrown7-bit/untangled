@@ -1,0 +1,74 @@
+{
+  "name": "UserEngagementFlag",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the flagged user"
+    },
+    "flag_type": {
+      "type": "string",
+      "enum": [
+        "inactive",
+        "dropped_onboarding",
+        "near_upgrade",
+        "high_engagement"
+      ],
+      "description": "Type of engagement flag"
+    },
+    "days_inactive": {
+      "type": "number",
+      "description": "Number of days since last activity"
+    },
+    "subscription_tier": {
+      "type": "string",
+      "description": "User's current subscription tier"
+    },
+    "re_engagement_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether re-engagement email has been sent"
+    },
+    "re_engagement_sent_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the re-engagement email was sent"
+    },
+    "converted_to_pro": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether user converted to Pro"
+    },
+    "flagged_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date this user was flagged"
+    }
+  },
+  "required": [
+    "user_email",
+    "flag_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

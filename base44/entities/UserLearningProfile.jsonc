@@ -1,0 +1,65 @@
+{
+  "name": "UserLearningProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user"
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Topics the user shows strong interest in"
+    },
+    "struggles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Concepts the user finds challenging"
+    },
+    "completed_modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of completed learning modules"
+    },
+    "time_spent_per_topic": {
+      "type": "object",
+      "description": "Tracks time spent on different topics"
+    },
+    "preferred_learning_pace": {
+      "type": "string",
+      "enum": [
+        "slow",
+        "moderate",
+        "fast"
+      ],
+      "default": "moderate"
+    },
+    "last_active_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "QualityReport",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Report title"
+    },
+    "current_position": {
+      "type": "string",
+      "description": "Current state/position before change"
+    },
+    "what_changed": {
+      "type": "string",
+      "description": "What changed"
+    },
+    "why_changed": {
+      "type": "string",
+      "description": "Why it changed"
+    },
+    "implementation": {
+      "type": "string",
+      "description": "How it will be implemented"
+    },
+    "owner": {
+      "type": "string",
+      "enum": [
+        "Design",
+        "AI",
+        "Finance",
+        "Quality",
+        "Codex",
+        "Business"
+      ],
+      "description": "Who owns this report"
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "default": "Medium",
+      "description": "Risk level"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "In Progress",
+        "Completed",
+        "Archived"
+      ],
+      "default": "Draft",
+      "description": "Report status"
+    },
+    "next_step": {
+      "type": "string",
+      "description": "Next action to take"
+    },
+    "report_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Report date"
+    }
+  },
+  "required": [
+    "title",
+    "current_position",
+    "what_changed",
+    "why_changed",
+    "owner",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

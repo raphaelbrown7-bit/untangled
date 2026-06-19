@@ -1,0 +1,54 @@
+{
+  "name": "UserInteraction",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user"
+    },
+    "interaction_type": {
+      "type": "string",
+      "enum": [
+        "resource_view",
+        "tool_use",
+        "lesson_complete",
+        "volatility_mode_enter"
+      ],
+      "description": "Type of interaction"
+    },
+    "item_id": {
+      "type": "string",
+      "description": "ID of the resource, tool, or lesson"
+    },
+    "item_category": {
+      "type": "string",
+      "description": "Category of the item (pillar, tool type, resource category)"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "description": "Time spent on the interaction"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional context about the interaction"
+    }
+  },
+  "required": [
+    "user_email",
+    "interaction_type"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}

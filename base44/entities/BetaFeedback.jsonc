@@ -1,0 +1,113 @@
+{
+  "name": "BetaFeedback",
+  "type": "object",
+  "properties": {
+    "traveler_name": {
+      "type": "string",
+      "description": "Tester name or ID"
+    },
+    "section_tested": {
+      "type": "string",
+      "enum": [
+        "Home",
+        "Learn",
+        "Act",
+        "Review",
+        "Ask Sol\u00e8ne",
+        "Tracker",
+        "Tools",
+        "Journal",
+        "Other"
+      ],
+      "description": "Which section was tested"
+    },
+    "what_worked": {
+      "type": "string",
+      "description": "What worked well"
+    },
+    "what_confused": {
+      "type": "string",
+      "description": "What confused them"
+    },
+    "what_felt_calm": {
+      "type": "string",
+      "description": "What made them feel calm"
+    },
+    "what_overwhelmed": {
+      "type": "string",
+      "description": "What made them feel overwhelmed"
+    },
+    "suggested_improvement": {
+      "type": "string",
+      "description": "Suggested improvement"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "default": "Medium",
+      "description": "Priority level"
+    },
+    "owner": {
+      "type": "string",
+      "enum": [
+        "Design",
+        "AI",
+        "Finance",
+        "Quality",
+        "Codex",
+        "Business"
+      ],
+      "description": "Who owns this item"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Open",
+        "In Review",
+        "Fixed",
+        "Deferred"
+      ],
+      "default": "Open",
+      "description": "Current status"
+    },
+    "test_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When the feedback was collected"
+    }
+  },
+  "required": [
+    "traveler_name",
+    "section_tested",
+    "priority",
+    "owner",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

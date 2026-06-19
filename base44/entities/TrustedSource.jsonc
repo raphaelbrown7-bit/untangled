@@ -1,0 +1,65 @@
+{
+  "name": "TrustedSource",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Source name"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "youtube",
+        "x"
+      ],
+      "description": "Platform"
+    },
+    "url": {
+      "type": "string",
+      "description": "URL of the source"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description of this source"
+    },
+    "tag": {
+      "type": "string",
+      "description": "Category tag e.g. Policy & Journalism"
+    },
+    "why_recommended": {
+      "type": "string",
+      "description": "Why this source is trusted and recommended"
+    },
+    "health_status": {
+      "type": "string",
+      "enum": [
+        "live",
+        "redirected",
+        "broken",
+        "unchecked"
+      ],
+      "default": "unchecked",
+      "description": "Current health status"
+    },
+    "last_checked": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this source was last checked"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this source is shown to users"
+    },
+    "auto_hidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this was hidden automatically"
+    }
+  },
+  "required": [
+    "name",
+    "platform",
+    "url"
+  ]
+}

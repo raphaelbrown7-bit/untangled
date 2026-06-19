@@ -1,0 +1,88 @@
+{
+  "name": "DailyIntelligence",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Article title"
+    },
+    "what_happened": {
+      "type": "string",
+      "description": "What happened"
+    },
+    "why_it_matters": {
+      "type": "string",
+      "description": "Why it matters"
+    },
+    "ecosystem_category": {
+      "type": "string",
+      "enum": [
+        "infrastructure",
+        "institutional",
+        "protocol",
+        "regulatory",
+        "tokenization",
+        "payment",
+        "custody",
+        "oracle",
+        "cross-chain"
+      ],
+      "description": "Ecosystem category"
+    },
+    "related_assets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Related crypto assets"
+    },
+    "cycle_stage": {
+      "type": "string",
+      "enum": [
+        "infrastructure",
+        "deployment",
+        "liquidity"
+      ],
+      "description": "Current cycle stage"
+    },
+    "what_it_means": {
+      "type": "string",
+      "description": "What this actually means"
+    },
+    "ecosystem_effect": {
+      "type": "string",
+      "description": "How it affects the crypto ecosystem"
+    },
+    "world_effect": {
+      "type": "string",
+      "description": "How it could affect the world"
+    },
+    "personal_effect": {
+      "type": "string",
+      "description": "How it affects us"
+    },
+    "sixty_second_takeaway": {
+      "type": "string",
+      "description": "60-second summary"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Source URLs"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Publication date"
+    }
+  },
+  "required": [
+    "title",
+    "what_happened",
+    "why_it_matters",
+    "ecosystem_category",
+    "cycle_stage"
+  ]
+}

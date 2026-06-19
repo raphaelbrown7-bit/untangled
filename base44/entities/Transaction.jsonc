@@ -1,0 +1,83 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the transaction owner"
+    },
+    "asset": {
+      "type": "string",
+      "description": "Asset ticker, e.g. BTC, ETH"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "buy",
+        "sell",
+        "transfer_in",
+        "transfer_out"
+      ],
+      "description": "Transaction type"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Amount of asset transacted"
+    },
+    "price_per_unit": {
+      "type": "number",
+      "description": "Price per unit in USD at time of transaction"
+    },
+    "total_value": {
+      "type": "number",
+      "description": "Total value in USD (quantity \u00d7 price_per_unit)"
+    },
+    "date": {
+      "type": "string",
+      "description": "ISO date string of the transaction"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes about the transaction"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "wallet_import"
+      ],
+      "default": "manual",
+      "description": "How the transaction was recorded"
+    },
+    "wallet_address": {
+      "type": "string",
+      "description": "Wallet address associated with this transaction"
+    },
+    "tx_hash": {
+      "type": "string",
+      "description": "On-chain transaction hash"
+    }
+  },
+  "required": [
+    "user_email",
+    "asset",
+    "type",
+    "quantity",
+    "price_per_unit",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}

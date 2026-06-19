@@ -1,0 +1,47 @@
+{
+  "name": "JournalNote",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the note owner"
+    },
+    "asset_name": {
+      "type": "string",
+      "description": "Asset name (optional)"
+    },
+    "entry_reason": {
+      "type": "string",
+      "description": "Why I entered this position"
+    },
+    "profit_plan_notes": {
+      "type": "string",
+      "description": "Notes about the profit plan"
+    },
+    "remember": {
+      "type": "string",
+      "description": "What I want to remember"
+    },
+    "emotional_note": {
+      "type": "string",
+      "description": "Emotional state note"
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}

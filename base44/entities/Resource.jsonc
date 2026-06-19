@@ -1,0 +1,60 @@
+{
+  "name": "Resource",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Resource title"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "article",
+        "video",
+        "tool",
+        "guide",
+        "worksheet"
+      ],
+      "description": "Type of resource"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the resource"
+    },
+    "content": {
+      "type": "string",
+      "description": "Full content or URL to the resource"
+    },
+    "pillar": {
+      "type": "string",
+      "enum": [
+        "pillar1",
+        "pillar2",
+        "pillar3",
+        "pillar4",
+        "pillar5",
+        "general"
+      ],
+      "description": "Which pillar this resource relates to"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "description": "Difficulty level"
+    },
+    "order": {
+      "type": "number",
+      "description": "Display order"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "description",
+    "pillar"
+  ]
+}

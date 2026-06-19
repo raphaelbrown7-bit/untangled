@@ -1,0 +1,53 @@
+{
+  "name": "Narrative",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Narrative name"
+    },
+    "what_it_is": {
+      "type": "string",
+      "description": "What this narrative is"
+    },
+    "what_drives_it": {
+      "type": "string",
+      "description": "What is driving it"
+    },
+    "infrastructure": {
+      "type": "string",
+      "description": "Infrastructure being built"
+    },
+    "key_players": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key protocols or institutions"
+    },
+    "cycle_stage": {
+      "type": "string",
+      "enum": [
+        "infrastructure",
+        "deployment",
+        "liquidity"
+      ],
+      "description": "Cycle stage"
+    },
+    "strength": {
+      "type": "string",
+      "enum": [
+        "emerging",
+        "building",
+        "strengthening",
+        "expanding"
+      ],
+      "description": "Narrative strength"
+    }
+  },
+  "required": [
+    "name",
+    "what_it_is",
+    "strength"
+  ]
+}

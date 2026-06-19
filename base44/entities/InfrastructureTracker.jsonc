@@ -1,0 +1,55 @@
+{
+  "name": "InfrastructureTracker",
+  "type": "object",
+  "properties": {
+    "institution": {
+      "type": "string",
+      "description": "Institution or company name"
+    },
+    "integration_type": {
+      "type": "string",
+      "description": "Type of integration"
+    },
+    "blockchain_used": {
+      "type": "string",
+      "description": "Blockchain platform"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "banking",
+        "tokenization",
+        "custody",
+        "payment",
+        "oracle",
+        "cross-chain",
+        "settlement"
+      ],
+      "description": "Infrastructure category"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of development"
+    },
+    "explanation": {
+      "type": "string",
+      "description": "Explanation of development"
+    },
+    "why_it_matters": {
+      "type": "string",
+      "description": "Why this matters"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country location"
+    }
+  },
+  "required": [
+    "institution",
+    "integration_type",
+    "category",
+    "date",
+    "explanation"
+  ]
+}

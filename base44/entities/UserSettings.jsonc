@@ -1,0 +1,84 @@
+{
+  "name": "UserSettings",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user"
+    },
+    "risk_profile": {
+      "type": "string",
+      "enum": [
+        "conservative",
+        "moderate",
+        "advanced"
+      ],
+      "default": "moderate",
+      "description": "User's risk tolerance level"
+    },
+    "volatility_threshold": {
+      "type": "number",
+      "default": 5,
+      "description": "Percentage threshold for volatility alerts"
+    },
+    "notifications_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Master notification toggle"
+    },
+    "notify_market_changes": {
+      "type": "boolean",
+      "default": true,
+      "description": "Alert on significant market movements"
+    },
+    "notify_new_content": {
+      "type": "boolean",
+      "default": true,
+      "description": "Alert when new lessons or resources are added"
+    },
+    "notify_learning_reminders": {
+      "type": "boolean",
+      "default": false,
+      "description": "Periodic reminders to continue learning"
+    },
+    "personalization_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enable personalized recommendations"
+    },
+    "track_interactions": {
+      "type": "boolean",
+      "default": true,
+      "description": "Track usage for better personalization"
+    },
+    "learning_goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "User-defined learning objectives"
+    },
+    "weekly_learning_target": {
+      "type": "number",
+      "default": 3,
+      "description": "Target number of lessons per week"
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}

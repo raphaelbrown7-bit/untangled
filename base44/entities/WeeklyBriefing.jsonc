@@ -1,0 +1,34 @@
+{
+  "name": "WeeklyBriefing",
+  "type": "object",
+  "properties": {
+    "week_start": {
+      "type": "string",
+      "format": "date",
+      "description": "Week start date"
+    },
+    "infrastructure_developments": {
+      "type": "string",
+      "description": "Major infrastructure developments"
+    },
+    "narratives_strengthening": {
+      "type": "string",
+      "description": "Narratives strengthening"
+    },
+    "institutional_signals": {
+      "type": "string",
+      "description": "Institutional adoption signals"
+    },
+    "market_environment": {
+      "type": "string",
+      "description": "Market environment changes"
+    },
+    "key_insights": {
+      "type": "string",
+      "description": "Key ecosystem insights"
+    }
+  },
+  "required": [
+    "week_start"
+  ]
+}

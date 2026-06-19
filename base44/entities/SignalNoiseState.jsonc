@@ -1,0 +1,41 @@
+{
+  "name": "SignalNoiseState",
+  "type": "object",
+  "properties": {
+    "current_state": {
+      "type": "string",
+      "enum": [
+        "noise_dominant",
+        "noise_greater",
+        "balanced",
+        "signal_greater",
+        "signal_dominant"
+      ],
+      "description": "Current signal vs noise state"
+    },
+    "signal_indicators_count": {
+      "type": "number",
+      "description": "Number of signal indicators"
+    },
+    "noise_indicators_count": {
+      "type": "number",
+      "description": "Number of noise indicators"
+    },
+    "signal_details": {
+      "type": "string",
+      "description": "Details of signal activity"
+    },
+    "noise_details": {
+      "type": "string",
+      "description": "Details of noise activity"
+    },
+    "updated_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update"
+    }
+  },
+  "required": [
+    "current_state"
+  ]
+}

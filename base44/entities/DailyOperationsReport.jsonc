@@ -1,0 +1,60 @@
+{
+  "name": "DailyOperationsReport",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Report date"
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "all_clear",
+        "attention_needed",
+        "critical"
+      ],
+      "description": "Overall system status"
+    },
+    "users_count": {
+      "type": "number",
+      "description": "Total active users"
+    },
+    "articles_count": {
+      "type": "number",
+      "description": "Total articles published"
+    },
+    "broken_links_count": {
+      "type": "number",
+      "description": "Broken links found"
+    },
+    "emails_sent_count": {
+      "type": "number",
+      "description": "Re-engagement emails sent"
+    },
+    "content_integrity_summary": {
+      "type": "string",
+      "description": "Content Integrity agent summary"
+    },
+    "security_summary": {
+      "type": "string",
+      "description": "Security & Access agent summary"
+    },
+    "data_quality_summary": {
+      "type": "string",
+      "description": "Data Quality agent summary"
+    },
+    "customer_intelligence_summary": {
+      "type": "string",
+      "description": "Customer Intelligence agent summary"
+    },
+    "recommendations": {
+      "type": "string",
+      "description": "Recommended actions for today"
+    }
+  },
+  "required": [
+    "date",
+    "overall_status"
+  ]
+}

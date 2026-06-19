@@ -1,0 +1,46 @@
+{
+  "name": "Concept",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Name of the concept"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly identifier"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Brief one-line summary"
+    },
+    "explanation": {
+      "type": "string",
+      "description": "Full conversational explanation"
+    },
+    "analogy": {
+      "type": "string",
+      "description": "Real-world analogy to help understanding"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "basics",
+        "behavior",
+        "seasons",
+        "patience"
+      ],
+      "description": "Category of the concept"
+    },
+    "order": {
+      "type": "number",
+      "description": "Display order within category"
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "explanation",
+    "category"
+  ]
+}

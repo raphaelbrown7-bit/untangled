@@ -1,0 +1,50 @@
+{
+  "name": "SystemHealthLog",
+  "type": "object",
+  "properties": {
+    "agent_type": {
+      "type": "string",
+      "enum": [
+        "content_integrity",
+        "security_access",
+        "data_quality",
+        "customer_intelligence"
+      ],
+      "description": "Which agent generated this log"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "warning",
+        "critical",
+        "info"
+      ],
+      "description": "Log entry status"
+    },
+    "message": {
+      "type": "string",
+      "description": "Log message"
+    },
+    "affected_item": {
+      "type": "string",
+      "description": "Item that was affected"
+    },
+    "auto_actioned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether action was taken automatically"
+    },
+    "run_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this log entry was created"
+    }
+  },
+  "required": [
+    "agent_type",
+    "status",
+    "message",
+    "run_date"
+  ]
+}

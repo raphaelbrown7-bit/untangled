@@ -1,0 +1,53 @@
+{
+  "name": "ProfitPlan",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the plan owner"
+    },
+    "asset_name": {
+      "type": "string",
+      "description": "Name of the asset"
+    },
+    "amount_held": {
+      "type": "number",
+      "description": "Amount of asset held"
+    },
+    "entry_price": {
+      "type": "number",
+      "description": "Average entry price"
+    },
+    "target_levels": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Optional future target price levels"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes"
+    }
+  },
+  "required": [
+    "user_email",
+    "asset_name",
+    "amount_held",
+    "entry_price"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}

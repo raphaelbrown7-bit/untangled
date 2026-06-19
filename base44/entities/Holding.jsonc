@@ -1,0 +1,65 @@
+{
+  "name": "Holding",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the holding owner"
+    },
+    "asset": {
+      "type": "string",
+      "description": "Asset ticker, e.g. BTC, ETH"
+    },
+    "total_quantity": {
+      "type": "number",
+      "description": "Total quantity currently held"
+    },
+    "avg_cost_basis": {
+      "type": "number",
+      "description": "Average cost basis per unit calculated via FIFO"
+    },
+    "current_price": {
+      "type": "number",
+      "description": "Current market price per unit in USD"
+    },
+    "total_cost": {
+      "type": "number",
+      "description": "Total amount invested (total_quantity \u00d7 avg_cost_basis)"
+    },
+    "current_value": {
+      "type": "number",
+      "description": "Current market value (total_quantity \u00d7 current_price)"
+    },
+    "unrealized_gain": {
+      "type": "number",
+      "description": "Unrealized gain/loss in USD (current_value \u2212 total_cost)"
+    },
+    "unrealized_gain_pct": {
+      "type": "number",
+      "description": "Unrealized gain/loss as a percentage"
+    },
+    "last_updated": {
+      "type": "string",
+      "description": "ISO datetime of the last update"
+    }
+  },
+  "required": [
+    "user_email",
+    "asset",
+    "total_quantity"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}

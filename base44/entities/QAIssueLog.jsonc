@@ -1,0 +1,64 @@
+{
+  "name": "QAIssueLog",
+  "type": "object",
+  "properties": {
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "Issue severity level"
+    },
+    "issue_type": {
+      "type": "string",
+      "description": "Type of issue, e.g. Broken Button, Wrong Navigation, Unexpected Auth Gate"
+    },
+    "page": {
+      "type": "string",
+      "description": "Which page the issue was found on"
+    },
+    "element": {
+      "type": "string",
+      "description": "Which button, link, or element is affected"
+    },
+    "expected": {
+      "type": "string",
+      "description": "What should happen"
+    },
+    "actual": {
+      "type": "string",
+      "description": "What actually happens"
+    },
+    "detected_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the issue was detected"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "in_review",
+        "resolved"
+      ],
+      "default": "open",
+      "description": "Current status of the issue"
+    },
+    "resolved_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the issue was resolved"
+    }
+  },
+  "required": [
+    "severity",
+    "issue_type",
+    "page",
+    "expected",
+    "actual",
+    "detected_date"
+  ]
+}

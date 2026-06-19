@@ -1,0 +1,71 @@
+{
+  "name": "SmartAlert",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the alert recipient"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "wave_confirmed",
+        "wave_changed",
+        "confirmations_increased",
+        "profit_plan_review",
+        "corrective_structure",
+        "volatility_trigger"
+      ],
+      "description": "Alert category"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "market_orientation",
+        "profit_plan",
+        "calm_room",
+        "weekly_brief"
+      ],
+      "description": "Which feature this alert belongs to"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short alert title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Full calm alert message"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the user has read this alert"
+    },
+    "dismissed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the user has dismissed this alert"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "category",
+    "title",
+    "message"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}
